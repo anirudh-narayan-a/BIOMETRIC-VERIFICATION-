@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | Biometric Identity System</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="login-page" id="loginPage">
+    <div class="login-shell">
+      <article class="login-panel">
+        <div class="brand login-brand">
+          <div class="brand-mark">BI</div>
+          <div>
+            <h1>BioIdentity</h1>
+            <p>Sign in to continue</p>
+          </div>
+        </div>
+        <form class="login-form" id="loginForm">
+          <label>
+            Username
+            <input type="text" id="loginUsername" autocomplete="username" required autofocus />
+          </label>
+          <label>
+            Password
+            <input type="password" id="loginPassword" autocomplete="current-password" required />
+          </label>
+          <div class="form-error" id="loginError" hidden></div>
+          <button class="btn primary wide" type="submit">Login</button>
+        </form>
+      </article>
+    </div>
+  </div>
+
+  <script src="./js/login.js"></script>
+</body>
+</html>

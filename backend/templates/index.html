@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biometric Identity Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Biometric Identity Verification System</h1>
+
+    <div class="card">
+
+        <h2>Register New Person</h2>
+
+        <button id="captureBtn">
+            Capture Face
+        </button>
+
+        <br><br>
+
+        <input type="file" id="registerImage">
+
+        <br><br>
+
+        <button id="registerBtn">
+            Complete Registration
+        </button>
+
+        <pre id="registerResult"></pre>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Verify Identity</h2>
+
+        <input type="file" id="verifyImage">
+
+        <br><br>
+
+        <button id="verifyBtn">
+            Verify Person
+        </button>
+
+        <pre id="verifyResult"></pre>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}?v=2"></script>
+
+</body>
+</html>

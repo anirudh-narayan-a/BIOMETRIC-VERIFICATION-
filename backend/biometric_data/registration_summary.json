@@ -1,0 +1,20 @@
+{
+    "person_id": 5,
+    "user_code": "USER_005",
+    "biometric_ratios": [
+        0.36026851789056585,
+        0.9337197977997537,
+        0.4099329281241171,
+        0.8116296446151487,
+        0.8014929303341373
+    ],
+    "identity_information": {
+        "document_type": "DRIVING LICENCE",
+        "name": "MEHTHAB YASIR",
+        "dob": null,
+        "gender": null,
+        "document_number": "KL2220230003997",
+        "issuing_authority": "Motor Vehicles Department (MVD)",
+        "address": "SANKALPAM SANKALPAM 6 ODAYAMMUKKU VARKALA P 0; ODAYAMMUKKU VARKALA P 0, THIRUVANANTHAPURAM,695141 THIRUVANANTHAPURAM, 695141 8"
+    }
+}

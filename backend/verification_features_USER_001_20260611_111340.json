@@ -1,0 +1,11 @@
+{
+    "person_id": "USER_001",
+    "facial_hash": "e20de4ef801bd9795b386c80406effba44cdd939a84a31e3fc6da93df5044836",
+    "eye_ratio": 0.3,
+    "nose_ratio": 0.35,
+    "mouth_ratio": 0.25,
+    "jaw_ratio": 0.15,
+    "face_ratio": 1.0,
+    "timestamp": "2026-06-11T11:13:40.870957",
+    "face_detected": true
+}

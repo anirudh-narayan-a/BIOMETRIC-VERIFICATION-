@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard | Biometric Identity System</title>
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="shell" id="appShell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BI</div>
+        <div>
+          <h1>BioIdentity</h1>
+          <p>Registration & Verification</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="registration">Registration</button>
+        <button class="nav-item" data-view="verification">Verification</button>
+        <button class="nav-item" data-view="records">Records</button>
+        <button class="nav-item admin-only" data-view="accounts">Accounts</button>
+        <button class="nav-item" data-view="settings">Settings</button>
+        <button class="nav-item" id="logoutBtn">Logout</button>
+      </nav>
+      <div class="system-card" id="systemHealth">
+        <span class="pulse"></span>
+        <div>
+          <strong>Checking system</strong>
+          <small>Database health</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Secure Biometric Workflow</span>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <span class="user-chip" id="userChip">Signed out</span>
+          <button class="btn secondary" id="refreshBtn">Refresh</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="grid stats-grid">
+          <article class="stat-card">
+            <span>Registered Persons</span>
+            <strong id="statPersons">--</strong>
+            <small>Total persons in database</small>
+          </article>
+          <article class="stat-card">
+            <span>Biometric Records</span>
+            <strong id="statFeatures">--</strong>
+            <small>Facial ratio entries</small>
+          </article>
+          <article class="stat-card">
+            <span>Identity Records</span>
+            <strong id="statIdentities">--</strong>
+            <small>OCR demographic records</small>
+          </article>
+          <article class="stat-card accent">
+            <span>Match Threshold</span>
+            <strong id="statThreshold">--</strong>
+            <small>Current verification cutoff</small>
+          </article>
+        </div>
+
+        <div class="grid two-col">
+          <article class="panel">
+            <div class="panel-heading">
+              <h3>Workflow</h3>
+              <p>One interface for biometric enrollment, OCR identity capture, and verification.</p>
+            </div>
+            <ol class="timeline">
+              <li><span>1</span><div><strong>Capture face</strong><p>Use the existing enrollment backend to capture front, left, and right face angles.</p></div></li>
+              <li><span>2</span><div><strong>Upload ID card</strong><p>OCR extracts name, DOB, gender, document type, and document number.</p></div></li>
+              <li><span>3</span><div><strong>Save transaction</strong><p>Person, facial features, and identity records are saved together.</p></div></li>
+              <li><span>4</span><div><strong>Verify identity</strong><p>Uploaded ID card face is compared against stored features using weighted scoring.</p></div></li>
+            </ol>
+          </article>
+
+          <article class="panel highlight-panel">
+            <div class="panel-heading">
+              <h3>Developer Notes</h3>
+              <p>This frontend keeps your backend logic intact and adds a polished browser UI.</p>
+            </div>
+            <div class="note-list">
+              <div><strong>Backend modules expected</strong><span>enroll.py and member3.py must be in the same folder/PYTHONPATH.</span></div>
+              <div><strong>Database</strong><span>Uses MySQL database DBTest2 by default, configurable through environment variables.</span></div>
+              <div><strong>Important fix</strong><span>Verification lookup uses person_id join instead of assuming feature_id equals identity_id.</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="registration">
+        <div class="panel hero-panel">
+          <div>
+            <span class="eyebrow">New Enrollment</span>
+            <h3>Register a person</h3>
+            <p>Complete face capture first, then upload the scanned ID card for OCR and database registration.</p>
+          </div>
+          <div class="badge" id="registrationBadge">Not started</div>
+        </div>
+
+        <div class="grid two-col">
+          <article class="panel">
+            <div class="step-head">
+              <span class="step-number">1</span>
+              <div><h3>Face Capture</h3><p>Opens the local/server webcam through your enrollment backend.</p></div>
+            </div>
+            <button class="btn primary wide" id="captureFaceBtn">Start Face Capture</button>
+            <div class="output-box compact" id="captureOutput">Face ratios will appear here after successful capture.</div>
+          </article>
+
+          <article class="panel">
+            <div class="step-head">
+              <span class="step-number">2</span>
+              <div><h3>ID Card OCR & Save</h3><p>Upload ID card image to extract identity details and save records.</p></div>
+            </div>
+            <form id="registrationForm" class="form-card">
+              <label class="dropzone" for="idImageInput">
+                <input type="file" id="idImageInput" name="id_image" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" />
+                <span>Drop or choose ID card image</span>
+                <small>PNG, JPG, JPEG, BMP, WEBP</small>
+              </label>
+              <div class="upload-preview" id="idImagePreview" hidden></div>
+              <div class="form-actions">
+                <button class="btn secondary" type="button" id="previewOcrBtn">Preview OCR</button>
+                <button class="btn primary" type="submit">Complete Registration</button>
+              </div>
+            </form>
+            <div class="output-box" id="registrationOutput">Registration output will appear here.</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="verification">
+        <div class="grid two-col">
+          <article class="panel">
+            <div class="panel-heading">
+              <span class="eyebrow">Identity Check</span>
+              <h3>Verify a person</h3>
+              <p>Upload an ID card image. The system extracts the face ratios and compares with stored records.</p>
+            </div>
+            <form id="verificationForm" class="form-card">
+              <label class="dropzone" for="verifyImageInput">
+                <input type="file" id="verifyImageInput" name="verify_image" accept=".jpg,.jpeg,.png,.webp,.bmp,image/jpeg,image/png,image/webp,image/bmp" />
+                <span>Drop or choose verification image</span>
+                <small>ID card with visible face/photo</small>
+              </label>
+              <div class="upload-preview" id="verifyImagePreview" hidden></div>
+              <button class="btn primary wide" type="submit">Run Verification</button>
+            </form>
+          </article>
+
+          <article class="panel verification-result" id="verificationPanel">
+            <div class="empty-state">
+              <div class="empty-icon">✓</div>
+              <h3>Awaiting verification</h3>
+              <p>Result summary and matched identity details will be displayed here.</p>
+            </div>
+          </article>
+        </div>
+        <article class="panel">
+          <h3>Raw Verification Response</h3>
+          <pre class="json-output" id="verificationOutput">{}</pre>
+        </article>
+      </section>
+
+      <section class="view" id="records">
+        <article class="panel">
+          <div class="records-header">
+            <div>
+              <span class="eyebrow">Database</span>
+              <h3>Registered Records</h3>
+            </div>
+            <div class="search-row">
+              <input type="search" id="recordSearch" placeholder="Search name, user code, document no." />
+              <button class="btn secondary" id="searchRecordsBtn">Search</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>User Code</th>
+                  <th>Full Name</th>
+                  <th>Document Type</th>
+                  <th>ISSUING AUTHORITY</th>
+                  <th>Created By</th>
+                  <th>Registration Date</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody">
+                <tr><td colspan="6">Loading records...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="accounts">
+        <div class="grid two-col">
+          <article class="panel">
+            <div class="panel-heading">
+              <span class="eyebrow">Admin</span>
+              <h3>Create Account</h3>
+            </div>
+            <form id="accountForm" class="form-card account-form">
+              <input type="hidden" id="accountUserId" />
+              <label>Username<input type="text" id="accountUsername" required /></label>
+              <label>Password<input type="password" id="accountPassword" /></label>
+              <label>Full Name<input type="text" id="accountFullName" /></label>
+              <label>Centre Name<input type="text" id="accountCenterName" /></label>
+              <label>Phone<input type="tel" id="accountPhone" /></label>
+              <label>Email<input type="email" id="accountEmail" /></label>
+              <label>Role
+                <select id="accountRole">
+                  <option value="CENTER_USER">CENTER_USER</option>
+                  <option value="ADMIN">ADMIN</option>
+                </select>
+              </label>
+              <label>Status
+                <select id="accountStatus">
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button class="btn secondary" type="button" id="accountCancelBtn">Clear</button>
+                <button class="btn primary" type="submit">Save Account</button>
+              </div>
+            </form>
+          </article>
+          <article class="panel">
+            <div class="records-header">
+              <div>
+                <span class="eyebrow">Users</span>
+                <h3>Accounts</h3>
+              </div>
+              <button class="btn secondary" id="refreshAccountsBtn">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Full Name</th>
+                    <th>Centre Name</th>
+                    <th>Role</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsBody">
+                  <tr><td colspan="8">Loading accounts...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="settings">
+        <div class="grid two-col">
+          <article class="panel">
+            <div class="panel-heading">
+              <span class="eyebrow">System</span>
+              <h3>Configuration</h3>
+              <p>These values are loaded from system settings.</p>
+            </div>
+            <form id="settingsForm" class="form-card settings-form">
+              <label>Similarity Threshold<input type="number" step="0.01" min="0" max="1" id="similarityThreshold" /></label>
+              <label>Euclidean Threshold<input type="number" step="0.01" min="0" max="1" id="euclideanThreshold" /></label>
+              <label>Auto Refresh Seconds<input type="number" min="1" id="autoRefreshSeconds" /></label>
+              <button class="btn primary" type="submit" id="saveSettingsBtn">Save Settings</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <span class="eyebrow">System Health</span>
+              <h3>Database Check</h3>
+            </div>
+            <pre class="json-output" id="healthOutput">Checking...</pre>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+image_path,Facial Ratios,Face Landmarks,timestamp
+.gradio\flagged\image_path\b2427795ece55b668677\new image.jpeg,"{""eye_ratio"": 0.264399, ""nose_ratio"": 1.061276, ""mouth_ratio"": 0.310839, ""jaw_ratio"": 0.82394, ""face_ratio"": 0.876181}",.gradio\flagged\Face Landmarks\661b7014dbfe721d2ae1\image.webp,2026-06-14 00:29:05.228365
